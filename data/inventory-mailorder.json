@@ -1,6 +1,22 @@
 {
   "entries": [
     {
+      "id": "47936990-c0ab-4cd8-806f-292825111fc8",
+      "image": "images/uploads/1797397898436-7ed3ede4cd6c9e2b.jpg",
+      "received": false,
+      "work": "『家庭教師ヒットマンREBORN!』",
+      "version": "れとぽぷ 第4弾 アクリルスタンド フラン",
+      "quantity": 1,
+      "price": 1320,
+      "currency": "JPY",
+      "kind": "立牌",
+      "platform": "アニメイト",
+      "payment": "PayPal",
+      "shipping": "配送",
+      "orderDate": "2026-11-26",
+      "shipDate": "2027年01月 上旬"
+    },
+    {
       "id": "e0f94dc5-9c71-4237-915a-ab09c159b2ef",
       "image": "images/uploads/1797396920373-503eecf3fd48f945.jpg",
       "received": false,
