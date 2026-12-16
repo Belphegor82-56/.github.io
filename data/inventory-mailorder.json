@@ -224,7 +224,9 @@
       "payment": "クレジットカード",
       "shipping": "配送",
       "orderDate": "2026-10-06",
-      "shipDate": "2026 11月26"
+      "shipDate": "2026 11月26",
+      "orderGroupId": "90c7da7a-277d-45f4-88fd-51387120311d",
+      "orderGroupTitle": "「文字化化」アイドルver."
     },
     {
       "id": "33d5140e-f825-4317-b527-7f016a209204",
@@ -240,7 +242,9 @@
       "payment": "クレジットカード",
       "shipping": "配送",
       "orderDate": "2026-10-06",
-      "shipDate": "2026 11月26\t 编辑"
+      "shipDate": "2026 11月26\t 编辑",
+      "orderGroupId": "90c7da7a-277d-45f4-88fd-51387120311d",
+      "orderGroupTitle": "「文字化化」アイドルver."
     },
     {
       "id": "3e5bb0fe-1119-46a5-b106-7772bdf39bae",
@@ -256,7 +260,9 @@
       "payment": "クレジットカード",
       "shipping": "配送",
       "orderDate": "2026-10-06",
-      "shipDate": "2026 11月26"
+      "shipDate": "2026 11月26",
+      "orderGroupId": "90c7da7a-277d-45f4-88fd-51387120311d",
+      "orderGroupTitle": "「文字化化」アイドルver."
     },
     {
       "id": "d4ae6517-3b78-4247-8e35-ced73e56e464",
@@ -272,7 +278,9 @@
       "payment": "クレジットカード",
       "shipping": "配送",
       "orderDate": "2026-10-06",
-      "shipDate": "2026 11月26"
+      "shipDate": "2026 11月26",
+      "orderGroupId": "90c7da7a-277d-45f4-88fd-51387120311d",
+      "orderGroupTitle": "「文字化化」アイドルver."
     },
     {
       "id": "696adb54-5b8f-4fe2-8d82-3a157684307f",
@@ -288,7 +296,9 @@
       "payment": "クレジットカード",
       "shipping": "配送",
       "orderDate": "2026-10-06",
-      "shipDate": "2026 11月"
+      "shipDate": "2026 11月",
+      "orderGroupId": "90c7da7a-277d-45f4-88fd-51387120311d",
+      "orderGroupTitle": "「文字化化」アイドルver."
     },
     {
       "id": "d2bc133b-ac8d-4e7c-a733-0e0896007826",
