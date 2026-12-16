@@ -908,7 +908,9 @@
       "payment": "PayPay",
       "shipping": "配送",
       "orderDate": "2026-09-23",
-      "shipDate": "2026年11月 中"
+      "shipDate": "2026年11月 中",
+      "orderGroupId": "e050af00-da02-4d43-882f-78948a7d6d22",
+      "orderGroupTitle": "『大穢』【カラオケの鉄人コラボ】"
     },
     {
       "id": "excel-通贩-5",
@@ -924,7 +926,9 @@
       "payment": "PayPay",
       "shipping": "配送",
       "orderDate": "2026-09-23",
-      "shipDate": "2026年11月 中"
+      "shipDate": "2026年11月 中",
+      "orderGroupId": "e050af00-da02-4d43-882f-78948a7d6d22",
+      "orderGroupTitle": "『大穢』【カラオケの鉄人コラボ】"
     },
     {
       "id": "excel-通贩-6",
@@ -940,7 +944,9 @@
       "payment": "PayPay",
       "shipping": "配送",
       "orderDate": "2026-09-23",
-      "shipDate": "2026年11月 中"
+      "shipDate": "2026年11月 中",
+      "orderGroupId": "e050af00-da02-4d43-882f-78948a7d6d22",
+      "orderGroupTitle": "『大穢』【カラオケの鉄人コラボ】"
     },
     {
       "id": "excel-通贩-11",
