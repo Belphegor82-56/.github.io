@@ -523,8 +523,6 @@
     .mailorder-group-button[aria-expanded="true"] .mailorder-group-chevron {transform:none;}
     .mailorder-group-title {font-size:16px;font-weight:600;line-height:1.4;overflow-wrap:anywhere;}
     .mailorder-group-meta {color:#666;font-size:12px;}
-    .mailorder-group-thumb {display:block;width:38px;height:38px;flex:0 0 38px;object-fit:contain;background:#fff;border-radius:4px;}
-    .mailorder-group-thumb-empty {background:transparent;}
     .mailorder-group-admin {display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
     .mailorder-group-admin .dream-btn {font-size:12px;padding:6px 9px;white-space:nowrap;}
     .mailorder-group-admin .inventory-drag-handle {cursor:grab;font-size:21px;user-select:none;}
@@ -2212,12 +2210,6 @@ function appendMailorderGroupHeader(block) {
   groupCheckbox.disabled=!inventoryAuthorized() || (inventorySaving && !receivedBusy);
   const toggle=document.createElement('button');toggle.type='button';toggle.className='mailorder-group-button';
   const chevron=document.createElement('span');chevron.className='mailorder-group-chevron';chevron.textContent='⌄';chevron.setAttribute('aria-hidden','true');toggle.appendChild(chevron);
-  const cover=block.items.find(item=>item.image);
-  if(cover){
-    const img=document.createElement('img');img.className='mailorder-group-thumb';img.src=inventoryImageUrl(cover.image);img.alt='';img.loading='lazy';toggle.appendChild(img);
-  } else {
-    const placeholder=document.createElement('span');placeholder.className='mailorder-group-thumb mailorder-group-thumb-empty';placeholder.setAttribute('aria-hidden','true');toggle.appendChild(placeholder);
-  }
   const name=document.createElement('span');name.className='mailorder-group-title';name.textContent=block.title;toggle.appendChild(name);
   const meta=document.createElement('span');meta.className='mailorder-group-meta';
   const dates=[...new Set(block.items.map(item=>item.orderDate).filter(Boolean))],platforms=[...new Set(block.items.map(item=>item.platform).filter(Boolean))];
