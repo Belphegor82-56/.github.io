@@ -1,6 +1,22 @@
 {
   "entries": [
     {
+      "id": "50c931f9-a56f-40e4-9110-ad10b18f694d",
+      "image": "images/uploads/1797396864391-f8803b00ee9a8e98.jpg",
+      "received": false,
+      "work": "『ジョジョの奇妙な冒険　Ｐａｒｔ７　スティール・ボール・ラン』",
+      "version": "アクリルフィギュアコレクション　第１弾　（全１２種／ランダム１種入り）　ＢＦ４－ＪＦ",
+      "quantity": 12,
+      "price": 880,
+      "currency": "JPY",
+      "kind": "立牌",
+      "platform": "JCS",
+      "payment": "クレジットカード",
+      "shipping": "配送",
+      "orderDate": "2026-12-16",
+      "shipDate": "2027年1月下"
+    },
+    {
       "id": "0b176d13-6d1a-450a-be9b-37c82ad77a1d",
       "image": "images/uploads/1797396809459-e6121dae04e0889d.jpg",
       "received": false,
