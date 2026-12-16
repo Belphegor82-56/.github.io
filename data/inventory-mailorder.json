@@ -636,7 +636,9 @@
       "payment": "クレジットカード",
       "shipping": "配送",
       "orderDate": "2026-10-30",
-      "shipDate": "11月中旬以降"
+      "shipDate": "11月中旬以降",
+      "orderGroupId": "b6c97dec-40d1-4af9-9c11-b91e8099a110",
+      "orderGroupTitle": "My Chemical Romance Warner JP"
     },
     {
       "id": "df95aeb1-ec7e-421c-9819-840d726a0739",
@@ -652,7 +654,9 @@
       "payment": "クレジットカード",
       "shipping": "配送",
       "orderDate": "2026-10-30",
-      "shipDate": "11月中旬以降"
+      "shipDate": "11月中旬以降",
+      "orderGroupId": "b6c97dec-40d1-4af9-9c11-b91e8099a110",
+      "orderGroupTitle": "My Chemical Romance Warner JP"
     },
     {
       "id": "75ce917f-3503-454e-a4ae-1e7646302097",
