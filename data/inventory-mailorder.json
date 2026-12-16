@@ -1,6 +1,22 @@
 {
   "entries": [
     {
+      "id": "0b176d13-6d1a-450a-be9b-37c82ad77a1d",
+      "image": "images/uploads/1797396809459-e6121dae04e0889d.jpg",
+      "received": false,
+      "work": "『家庭教師ヒットマンＲＥＢＯＲＮ！』",
+      "version": "ステッカー４枚セット（紙製ファイル付き）　ＢＦ４－ＪＦ",
+      "quantity": 1,
+      "price": 2640,
+      "currency": "JPY",
+      "kind": "文件夹贴纸",
+      "platform": "JCS",
+      "payment": "クレジットカード",
+      "shipping": "配送",
+      "orderDate": "2026-12-16",
+      "shipDate": "2027年1月下"
+    },
+    {
       "id": "fb6ee933-b5e2-45aa-9e90-1532a9fddb30",
       "image": "images/uploads/1797396753770-35b1dd7491d31a5b.jpg",
       "received": false,
