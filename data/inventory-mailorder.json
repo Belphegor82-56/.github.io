@@ -1860,7 +1860,9 @@
       "orderDate": "2026-10-09",
       "shipDate": "2027-01-30",
       "payment": "クレジットカード",
-      "received": false
+      "received": false,
+      "orderGroupId": "fdaf3539-a182-4a1b-a0c6-b1ac23c47f32",
+      "orderGroupTitle": "ダンガンロンパシリーズ 野崎つばたさんイラスト"
     },
     {
       "id": "excel-通贩-62",
@@ -1876,7 +1878,9 @@
       "orderDate": "2026-10-09",
       "shipDate": "2027-01-30",
       "payment": "クレジットカード",
-      "received": false
+      "received": false,
+      "orderGroupId": "fdaf3539-a182-4a1b-a0c6-b1ac23c47f32",
+      "orderGroupTitle": "ダンガンロンパシリーズ 野崎つばたさんイラスト"
     },
     {
       "id": "excel-通贩-63",
@@ -1892,7 +1896,9 @@
       "orderDate": "2026-10-09",
       "shipDate": "2027-01-30",
       "payment": "クレジットカード",
-      "received": false
+      "received": false,
+      "orderGroupId": "fdaf3539-a182-4a1b-a0c6-b1ac23c47f32",
+      "orderGroupTitle": "ダンガンロンパシリーズ 野崎つばたさんイラスト"
     },
     {
       "id": "excel-通贩-64",
@@ -1908,7 +1914,9 @@
       "orderDate": "2026-10-09",
       "shipDate": "2027-01-30",
       "payment": "クレジットカード",
-      "received": false
+      "received": false,
+      "orderGroupId": "fdaf3539-a182-4a1b-a0c6-b1ac23c47f32",
+      "orderGroupTitle": "ダンガンロンパシリーズ 野崎つばたさんイラスト"
     },
     {
       "id": "excel-通贩-65",
