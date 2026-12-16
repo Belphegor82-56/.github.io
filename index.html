@@ -512,6 +512,11 @@
     #mailorder-group-panel select,#mailorder-group-panel input {padding:8px;max-width:100%;border:1px solid #ddd;border-radius:3px;background:white;font:inherit;}
     .mailorder-group-row td {background:#f3f4f4;border-top:1px solid #e0e2e2;padding:12px 10px;}
     .mailorder-group-summary {display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+    .mailorder-group-left {display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 260px;}
+    .mailorder-group-right {display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-left:auto;max-width:100%;}
+    .mailorder-group-received {flex:0 0 auto;margin:0 4px 0 0;}
+    .mailorder-group-right .mailorder-group-meta {text-align:right;}
+    .mailorder-group-right .mailorder-group-admin {justify-content:flex-end;}
     .mailorder-group-button {border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px;padding:4px 0;min-width:0;}
     .mailorder-group-button:focus-visible {outline:2px solid #777;outline-offset:3px;}
     .mailorder-group-chevron {font-size:20px;width:18px;transform:rotate(-90deg);transition:transform .15s;}
@@ -1869,6 +1874,23 @@ function overlayReceived(category, records) {
   const queue = readReceivedQueue();
   return records.map(item => Object.prototype.hasOwnProperty.call(queue,item.id) ? {...item,received:queue[item.id].value} : item);
 }
+// 母订单和单件商品共用同一到货队列；批量操作只进行一次本地写入，再合并同步。
+function queueMailorderReceived(ids, value) {
+  if (!inventoryAuthorized() || !ids.length) return false;
+  try {
+    const queue = readReceivedQueue();
+    for (const id of ids) {
+      queue[id] = {value:Boolean(value),token:Date.now() + ':' + Math.random(),synced:false};
+    }
+    localStorage.setItem(receivedQueueKey,JSON.stringify(queue));
+  } catch(error) {
+    alert('浏览器本地保存失败，请检查存储权限。');
+    return false;
+  }
+  showCloudSaveStatus('到货状态已保存本地，等待批量同步');
+  scheduleReceivedSync();
+  return true;
+}
 function scheduleReceivedSync(delay = 2500) {
   clearTimeout(receivedTimer);
   receivedTimer = setTimeout(syncReceivedQueue,delay);
@@ -2180,6 +2202,13 @@ function appendMailorderGroupHeader(block) {
   const tr=document.createElement('tr');tr.className='mailorder-group-row';tr.dataset.orderGroupId=block.groupId;
   const td=document.createElement('td');td.colSpan=13;
   const summary=document.createElement('div');summary.className='mailorder-group-summary';
+  const left=document.createElement('div');left.className='mailorder-group-left';
+  const right=document.createElement('div');right.className='mailorder-group-right';
+  const groupCheckbox=document.createElement('input');
+  groupCheckbox.type='checkbox';
+  groupCheckbox.className='inventory-received-checkbox mailorder-group-received';
+  groupCheckbox.setAttribute('aria-label','整单到货状态：'+block.title);
+  groupCheckbox.disabled=!inventoryAuthorized() || (inventorySaving && !receivedBusy);
   const toggle=document.createElement('button');toggle.type='button';toggle.className='mailorder-group-button';
   const chevron=document.createElement('span');chevron.className='mailorder-group-chevron';chevron.textContent='⌄';chevron.setAttribute('aria-hidden','true');toggle.appendChild(chevron);
   const cover=block.items.find(item=>item.image);
@@ -2192,9 +2221,23 @@ function appendMailorderGroupHeader(block) {
   const detail=[dates.length===1?dates[0]:'',platforms.length===1?platforms[0]:''].filter(Boolean).join(' · ');
   const updateMeta=()=>{
     const latest=overlayReceived('通贩',readInventory('通贩')).filter(item=>item.orderGroupId===block.groupId);
-    meta.textContent=block.items.length+' 件 · 已到货 '+latest.filter(item=>item.received).length+'/'+block.items.length+(detail?' · '+detail:'');
+    const total=block.items.length, arrived=latest.filter(item=>item.received).length;
+    meta.textContent=total+' 件 · 已到货 '+arrived+'/'+total+(detail?' · '+detail:'');
+    groupCheckbox.checked=total>0 && arrived===total;
+    groupCheckbox.indeterminate=arrived>0 && arrived<total;
+    groupCheckbox.title=groupCheckbox.checked?'全部到货，点击取消整单到货':'点击标记整单全部到货';
   };
   updateMeta();
+  groupCheckbox.addEventListener('change',()=>{
+    const value=groupCheckbox.checked;
+    if (!inventoryAuthorized() || (inventorySaving && !receivedBusy) || mailorderGroupBusy) {updateMeta();return;}
+    const ids=readInventory('通贩').filter(item=>item.orderGroupId===block.groupId).map(item=>item.id);
+    if (!queueMailorderReceived(ids,value)) {updateMeta();return;}
+    // 重新呈现商品勾选与母订单进度，但保留当前折叠/展开状态。
+    renderInventory('通贩');
+    const row=[...inventoryBody.querySelectorAll('.mailorder-group-row')].find(row=>row.dataset.orderGroupId===block.groupId);
+    row?.querySelector('.mailorder-group-received')?.focus({preventScroll:true});
+  });
   toggle.setAttribute('aria-expanded',String(mailorderExpanded.has(block.groupId)));
   toggle.addEventListener('click',()=>{
     const open=!mailorderExpanded.has(block.groupId);
@@ -2202,7 +2245,9 @@ function appendMailorderGroupHeader(block) {
     toggle.setAttribute('aria-expanded',String(open));
     for(const row of inventoryBody.querySelectorAll('.mailorder-child'))if(row.dataset.orderGroupId===block.groupId)row.hidden=!open;
   });
-  summary.append(toggle,meta);
+  left.append(groupCheckbox,toggle);
+  right.appendChild(meta);
+  summary.append(left,right);
   const admin=document.createElement('div');admin.className='mailorder-group-admin';
   function action(label,callback){
     const button=document.createElement('button');button.type='button';button.className='dream-btn';button.textContent=label;
@@ -2227,7 +2272,7 @@ function appendMailorderGroupHeader(block) {
   });
   const handle=document.createElement('span');handle.textContent='⠿';handle.className='inventory-drag-handle';
   handle.title='拖动整个母订单';handle.draggable=true;attachMailorderDragHandle(handle,{groupId:block.groupId});admin.appendChild(handle);
-  summary.appendChild(admin);td.appendChild(summary);tr.appendChild(td);
+  right.appendChild(admin);td.appendChild(summary);tr.appendChild(td);
   attachMailorderDrop(tr,{groupId:block.groupId});inventoryBody.appendChild(tr);
   return updateMeta;
 }
@@ -2327,22 +2372,11 @@ function renderInventory(category) {
     checkbox.title = checkbox.checked ? '已到货' : '未到货';
     checkbox.addEventListener('change', async () => {
       if (category === '通贩') {
-        if (!inventoryAuthorized()) { checkbox.checked = !checkbox.checked; return; }
-        try {
-          const queue = readReceivedQueue();
-          queue[record.id] = {value:checkbox.checked,token:Date.now() + ':' + Math.random(),synced:false};
-          localStorage.setItem(receivedQueueKey,JSON.stringify(queue));
-        } catch(error) {
-          checkbox.checked = !checkbox.checked;
-          alert('浏览器本地保存失败，请检查存储权限。');
-          return;
-        }
+        if (!queueMailorderReceived([record.id],checkbox.checked)) { checkbox.checked = !checkbox.checked; return; }
         record.received = checkbox.checked;
         tr.classList.toggle('inventory-received-row',checkbox.checked);
         checkbox.title = checkbox.checked ? '已到货' : '未到货';
         if(groupUpdate)groupUpdate();
-        showCloudSaveStatus('到货状态已保存本地，等待批量同步');
-        scheduleReceivedSync();
         return;
       }
       const records = readInventory(category);
