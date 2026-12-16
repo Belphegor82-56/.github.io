@@ -192,7 +192,9 @@
       "payment": "クレジットカード",
       "shipping": "配送",
       "orderDate": "2026-11-27",
-      "shipDate": ""
+      "shipDate": "",
+      "orderGroupId": "a810d874-8763-428d-8a51-19314ab92cd8",
+      "orderGroupTitle": "Arknights: Endfield\t2026 Black Friday"
     },
     {
       "id": "a5edc352-c39d-4c24-a2db-6e72bc810d2c",
@@ -208,7 +210,9 @@
       "payment": "クレジットカード",
       "shipping": "配送",
       "orderDate": "2026-11-27",
-      "shipDate": ""
+      "shipDate": "",
+      "orderGroupId": "a810d874-8763-428d-8a51-19314ab92cd8",
+      "orderGroupTitle": "Arknights: Endfield\t2026 Black Friday"
     },
     {
       "id": "907985fa-960e-4c2c-bdc6-82be9654eb8e",
