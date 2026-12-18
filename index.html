@@ -519,8 +519,9 @@
     .mailorder-group-right .mailorder-group-admin {justify-content:flex-end;}
     .mailorder-group-button {border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px;padding:4px 0;min-width:0;}
     .mailorder-group-button:focus-visible {outline:2px solid #777;outline-offset:3px;}
-    .mailorder-group-chevron {font-size:20px;width:18px;flex:0 0 18px;transform:rotate(-90deg);transition:transform .15s;}
-    .mailorder-group-button[aria-expanded="true"] .mailorder-group-chevron {transform:none;}
+    .mailorder-group-chevron {display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:0 0 18px;line-height:1;}
+    .mailorder-group-chevron::before {content:'';display:block;width:12px;height:12px;background:currentColor;clip-path:polygon(35% 12%,75% 50%,35% 88%,23% 76%,53% 50%,23% 24%);transform-origin:50% 50%;transform:rotate(0deg);transition:transform .15s;}
+    .mailorder-group-button[aria-expanded="true"] .mailorder-group-chevron::before {transform:rotate(90deg);}
     .mailorder-group-title {font-size:16px;font-weight:600;line-height:1.4;overflow-wrap:anywhere;}
     .mailorder-group-meta {color:#666;font-size:12px;}
     .mailorder-group-admin {display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
@@ -2209,7 +2210,7 @@ function appendMailorderGroupHeader(block) {
   groupCheckbox.setAttribute('aria-label','整单到货状态：'+block.title);
   groupCheckbox.disabled=!inventoryAuthorized() || (inventorySaving && !receivedBusy);
   const toggle=document.createElement('button');toggle.type='button';toggle.className='mailorder-group-button';
-  const chevron=document.createElement('span');chevron.className='mailorder-group-chevron';chevron.textContent='⌄';chevron.setAttribute('aria-hidden','true');toggle.appendChild(chevron);
+  const chevron=document.createElement('span');chevron.className='mailorder-group-chevron';chevron.setAttribute('aria-hidden','true');toggle.appendChild(chevron);
   const name=document.createElement('span');name.className='mailorder-group-title';name.textContent=block.title;toggle.appendChild(name);
   const meta=document.createElement('span');meta.className='mailorder-group-meta';
   const dates=[...new Set(block.items.map(item=>item.orderDate).filter(Boolean))],platforms=[...new Set(block.items.map(item=>item.platform).filter(Boolean))];
