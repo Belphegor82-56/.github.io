@@ -60,7 +60,9 @@
         "images/uploads/1797837326863-9945ed236ff20da7.jpg",
         "images/uploads/1797837328852-9b074ad5ac9d0eaa.jpg"
       ],
-      "category": "diary"
+      "category": "diary",
+      "cardWidth": 32,
+      "cardHeight": 389
     }
   ]
 }
