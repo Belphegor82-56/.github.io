@@ -44,7 +44,7 @@
   .archive-category > summary {font-size:19px;font-weight:600;padding:15px 12px;margin:0 0 12px;border-radius:12px;background:#ece7e0;}
   .archive-category[open] > summary {background:#ece7e0;}
   .archive-category-toolbar {display:flex;justify-content:flex-start;margin:4px 0 16px;}
-  /* 按 Card 实际宽度紧凑左对齐；每行最多两张，宽卡仍独占一行。 */
+  /* 两张 Card 按保存的宽度比例铺满标题栏，单张卡片仍保留自己的宽度。 */
   .archive-category-grid {--archive-card-gap:14px;display:flex;flex-wrap:wrap;gap:0 var(--archive-card-gap);align-items:flex-start;justify-content:flex-start;align-content:flex-start;}
   .archive-category-grid > .archive-card,
   .archive-category-grid > #archive-editor {box-sizing:border-box;flex:0 0 auto;width:calc((100% - var(--archive-card-gap)) / 2);margin-bottom:18px;}
@@ -57,6 +57,8 @@
   
   .archive-category-grid > .archive-card.archive-card-wide {width:var(--archive-card-width,100%);}
   .archive-category-grid > .archive-card.archive-card-narrow {width:calc((100% - var(--archive-card-gap)) * var(--archive-card-ratio,.5));}
+  .archive-category-grid > .archive-card-paired,
+  .archive-category-grid > #archive-editor.archive-card-paired {flex-grow:calc(var(--archive-card-ratio,.5) * 100);}
   .archive-resize-handle {position:absolute;right:0;bottom:0;top:auto;width:24px;height:24px;padding:0;border:0;background:transparent;border-radius:0 0 10px 0;cursor:nwse-resize;touch-action:none;display:block;opacity:0;z-index:5;user-select:none;}
   .archive-resize-handle::after {content:'';position:absolute;right:4px;bottom:4px;width:11px;height:11px;border-right:2px solid #8d8d8d;border-bottom:2px solid #8d8d8d;opacity:.85;}
   .archive-resize-handle:hover::after {border-color:#416b51;}
@@ -851,8 +853,9 @@
   function updateArchiveCardRows(grid) {
     if (!grid) return;
     grid.querySelectorAll(':scope > .archive-row-break').forEach(node => node.remove());
-    let count = 0;
+    let count = 0, first = null;
     for (const item of [...grid.children]) {
+      item.classList.remove('archive-card-paired');
       if (item.hidden || !(item.classList.contains('archive-card') || item.id === 'archive-editor')) continue;
       const wide = item.classList.contains('archive-card-wide');
       if (count === 2 || (wide && count > 0)) {
@@ -861,6 +864,12 @@
         br.setAttribute('aria-hidden','true');
         grid.insertBefore(br,item);
         count = 0;
+        first = null;
+      }
+      if (!wide && count === 0) first = item;
+      if (!wide && count === 1 && first) {
+        first.classList.add('archive-card-paired');
+        item.classList.add('archive-card-paired');
       }
       count = wide ? 2 : count + 1;
     }
