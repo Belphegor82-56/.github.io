@@ -44,14 +44,19 @@
   .archive-category > summary {font-size:19px;font-weight:600;padding:15px 12px;margin:0 0 12px;border-radius:12px;background:#ece7e0;}
   .archive-category[open] > summary {background:#ece7e0;}
   .archive-category-toolbar {display:flex;justify-content:flex-start;margin:4px 0 16px;}
-  .archive-category-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;}
+  /* 按 Card 实际宽度紧凑左对齐；每行最多两张，宽卡仍独占一行。 */
+  .archive-category-grid {--archive-card-gap:14px;display:flex;flex-wrap:wrap;gap:0 var(--archive-card-gap);align-items:flex-start;justify-content:flex-start;align-content:flex-start;}
+  .archive-category-grid > .archive-card,
+  .archive-category-grid > #archive-editor {box-sizing:border-box;flex:0 0 auto;width:calc((100% - var(--archive-card-gap)) / 2);margin-bottom:18px;}
+  .archive-category-grid > .archive-row-break {flex:0 0 100%;height:0;margin:0;padding:0;pointer-events:none;}
+  .archive-category-grid > .archive-card[hidden],
+  .archive-category-grid > #archive-editor[hidden] {display:none!important;}
+  .archive-category-grid > .archive-category-empty {flex:0 0 100%;}
   .archive-category-empty {color:#999;font-size:13px;padding:12px 0;}
   .archive-card {box-sizing:border-box;margin:0;background:#ffffff;border-radius:22px;padding:18px;box-shadow:0 3px 12px #00000010;width:100%;min-width:0;max-width:none;overflow-wrap:anywhere;}
   
-  @media (max-width:1100px) {.archive-category-grid {grid-template-columns:repeat(2,minmax(0,1fr));}}
-  @media (max-width:700px) {.archive-category-grid {grid-template-columns:minmax(0,1fr);}}
-   .archive-card.archive-card-wide {grid-column:span 2;width:var(--archive-card-width,100%);justify-self:start;}
-  .archive-card.archive-card-narrow {width:var(--archive-card-width,100%);justify-self:start;}
+  .archive-category-grid > .archive-card.archive-card-wide {width:var(--archive-card-width,100%);}
+  .archive-category-grid > .archive-card.archive-card-narrow {width:calc((100% - var(--archive-card-gap)) * var(--archive-card-ratio,.5));}
   .archive-resize-handle {position:absolute;right:0;bottom:0;top:auto;width:24px;height:24px;padding:0;border:0;background:transparent;border-radius:0 0 10px 0;cursor:nwse-resize;touch-action:none;display:block;opacity:0;z-index:5;user-select:none;}
   .archive-resize-handle::after {content:'';position:absolute;right:4px;bottom:4px;width:11px;height:11px;border-right:2px solid #8d8d8d;border-bottom:2px solid #8d8d8d;opacity:.85;}
   .archive-resize-handle:hover::after {border-color:#416b51;}
@@ -59,7 +64,15 @@
   .archive-card.archive-card-sized {overflow-y:auto;overscroll-behavior:contain;}
   .archive-card:hover .archive-resize-handle,.archive-card:focus-within .archive-resize-handle {opacity:1;}
   @media (hover:none) {.archive-resize-handle {opacity:1;}}
-  @media (max-width:700px) {.archive-card.archive-card-wide,.archive-card.archive-card-narrow {grid-column:span 1;width:100%;}.archive-card.archive-card-sized {height:auto!important;overflow-y:visible;}.archive-resize-handle {display:none;}}
+  @media (max-width:700px) {
+    .archive-category-grid > .archive-card,
+    .archive-category-grid > .archive-card.archive-card-wide,
+    .archive-category-grid > .archive-card.archive-card-narrow,
+    .archive-category-grid > #archive-editor {width:100%;}
+    .archive-category-grid > .archive-row-break {display:none;}
+    .archive-card.archive-card-sized {height:auto!important;overflow-y:visible;}
+    .archive-resize-handle {display:none;}
+  }
   .archive-card-header {display:flex;align-items:flex-start;justify-content:space-between;gap:14px;}
   .archive-card-header h3 {margin-top:0;min-width:0;flex:1;}
   #archive-content #add-archive-btn {display:block;margin:12px auto 18px 0;}
@@ -834,9 +847,31 @@
       category: record.category === 'diary' || /银杏大道/.test(record.title || '') ? 'diary' : 'travel'
     };
   }
+  // 插入零高度的换行元素，避免窄卡片被固定两等分列拉开，也不让一行超过两张。
+  function updateArchiveCardRows(grid) {
+    if (!grid) return;
+    grid.querySelectorAll(':scope > .archive-row-break').forEach(node => node.remove());
+    let count = 0;
+    for (const item of [...grid.children]) {
+      if (item.hidden || !(item.classList.contains('archive-card') || item.id === 'archive-editor')) continue;
+      const wide = item.classList.contains('archive-card-wide');
+      if (count === 2 || (wide && count > 0)) {
+        const br = document.createElement('div');
+        br.className = 'archive-row-break';
+        br.setAttribute('aria-hidden','true');
+        grid.insertBefore(br,item);
+        count = 0;
+      }
+      count = wide ? 2 : count + 1;
+    }
+  }
+  function refreshArchiveCardRows() {
+    archiveList.querySelectorAll('.archive-category-grid').forEach(updateArchiveCardRows);
+  }
   function closeArchiveEditor() {
     archiveList.querySelectorAll('.archive-card[data-archive-record-id]').forEach(card => { card.hidden = false; });
     archiveEditor.hidden = true;
+    refreshArchiveCardRows();
     editingArchiveId = null;
     archiveRetainedImages = [];
     savedRange = null;
@@ -864,6 +899,7 @@
     archiveList.querySelectorAll('.archive-card[data-archive-record-id]').forEach(card => {
       card.hidden = !!record && card.dataset.archiveRecordId === record.id;
     });
+    refreshArchiveCardRows();
     archiveEditor.scrollIntoView({ behavior: 'smooth', block: 'center' });
     archiveTitleInput.focus();
   }
@@ -997,7 +1033,7 @@
         card.style.setProperty('--archive-card-width',savedWidth + '%');
       } else if (savedWidth < 50) {
         card.classList.add('archive-card-narrow');
-        card.style.setProperty('--archive-card-width',savedWidth * 2 + '%');
+        card.style.setProperty('--archive-card-ratio',String(savedWidth / 100));
       }
       const savedHeight = Number(record.cardHeight);
       if (Number.isFinite(savedHeight) && savedHeight >= 180) {
@@ -1186,11 +1222,14 @@
             currentHeight = Math.round(Math.max(180,Math.min(1200,startHeight + e.clientY - startY)));
             card.classList.add('archive-card-sized');
             card.style.height = currentHeight + 'px';
+            const wasWide = card.classList.contains('archive-card-wide');
             card.classList.toggle('archive-card-wide',currentWidth > 50);
             card.classList.toggle('archive-card-narrow',currentWidth < 50);
             if (currentWidth > 50) card.style.setProperty('--archive-card-width',currentWidth + '%');
-            else if (currentWidth < 50) card.style.setProperty('--archive-card-width',currentWidth * 2 + '%');
             else card.style.removeProperty('--archive-card-width');
+            if (currentWidth < 50) card.style.setProperty('--archive-card-ratio',String(currentWidth / 100));
+            else card.style.removeProperty('--archive-card-ratio');
+            if (wasWide !== (currentWidth > 50)) updateArchiveCardRows(grid);
           };
           handle.addEventListener('pointermove',move);
           handle.addEventListener('pointerup',async () => {
@@ -1222,6 +1261,7 @@
       grids[recordCategory].appendChild(card);
     });
     for (const [category,grid] of Object.entries(grids)) {
+      updateArchiveCardRows(grid);
       if (!grid.querySelector('.archive-card') && !(grid.contains(archiveEditor) && !archiveEditor.hidden)) {
         const empty = document.createElement('p');
         empty.className = 'archive-category-empty';
