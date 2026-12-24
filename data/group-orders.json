@@ -90,7 +90,7 @@
       "image": "images/uploads/1794273353638-75bb8a48551fa3f4.jpg",
       "received": false,
       "queued": true,
-      "paid": false,
+      "paid": true,
       "shippable": false,
       "work": "Collar malice",
       "version": "幼年立牌 白石",
